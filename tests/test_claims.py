@@ -133,3 +133,22 @@ def test_abhaengige_daten():
     r = ev.dep_experiment(0.8, S.seed)["rows"]
     assert _near(r["l25"]["width"], 0.751, 0.08) and _near(r["iid"]["width"], 0.284, 0.03)
     assert ev.dep_experiment(0.8, S.seed)["var_factor"] == pytest.approx(25.0)
+
+
+# --- andere Ströme (README, Befunde und Grenzen) ------------------------------------------------------------------------------------------------
+
+def _skewed_cell(n, seed):
+    """Mittelwert, σ = 1,5, B = 499, 500 Wiederholungen: eine Zeile der Abdeckungstabelle."""
+    truth = A.lognormal_truth("mean", 1.5)
+    return ev.coverage(lambda m, s: A.sample_lognormal(1.5, m, s), "mean", truth, n, C.COV_R, 499, seed, 1)
+
+
+def test_schiefe_zeilen_mit_anderen_stroemen():
+    streams = range(1, 11)
+    ten, twenty = [_skewed_cell(10, s) for s in streams], [_skewed_cell(20, s) for s in streams]
+    perz = [c["perz"]["cov"] for c in ten]
+    assert (min(perz), max(perz)) == pytest.approx((0.650, 0.702))
+    for cells, lo, hi in ((ten, 5.6, 9.1), (twenty, 2.9, 10.0)):
+        factor = [c["boott"]["width"] / c["perz"]["width"] for c in cells]
+        assert (round(min(factor), 1), round(max(factor), 1)) == (lo, hi)
+    assert (_skewed_cell(10, S.seed)["bca"]["cov"], ten[0]["bca"]["cov"]) == pytest.approx((0.772, 0.690))

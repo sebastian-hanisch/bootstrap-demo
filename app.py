@@ -274,8 +274,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 **Grenzen.** Gemessen werden **nur einfache Statistiken** (Mittelwert, Median, 90-%-Quantil, Standardabweichung, Maximum), keine Quotienten, Differenzen zweier Gruppen oder Regressionen. Es gibt **keinen parametrischen Bootstrap**, keinen Bayes-Bootstrap und keine Kalibrierung (Doppel-Bootstrap). Bootstrap-t gibt es nur für den Mittelwert, mit der Standardabweichung der Ziehung als Standardfehler.
 Es gibt nur eine schiefe Familie (log-normal) und einen abhängigen Prozess (AR(1)); der Blockbootstrap ist der gleitende, ohne automatische Blocklänge.
 
-**Bekannte Probleme und Unsicherheiten.** Die Abdeckungen beruhen auf 500 Wiederholungen je Zelle (Standardfehler etwa 0,01 bis 0,015); zwei Läufe derselben Zelle mit anderem Seed weichen um bis zu 0,03 ab. Für das Mittel der Bernoulli-Daten ist die Abdeckung exakt gerechnet, nicht simuliert. Die Quellen (Efron 1979, Efron und Tibshirani, Davison und Hinkley, Künsch 1989) stehen im Mathematik-Expander **aus dem Gedächtnis**;
-es wurden keine Abstracts gelesen. Die Oberfläche ist mit AppTest geprüft und im Browser angesehen, nicht mit echtem Mausklick auf jedem Gerät.
+**Bekannte Probleme und Unsicherheiten.** Die Abdeckungen beruhen auf 500 Wiederholungen je Zelle (Standardfehler etwa 0,01 bei einer Abdeckung von 0,95 und 0,02 bei 0,70); ein anderer Zufalls-Seed verschiebt einzelne Zellen deutlich (Mittelwert, σ = 1,0 und 1,5, B = 499, Zufalls-Seeds 1 bis 10 gegen 39: im Median um 0,016, in 95 % um höchstens 0,044, am größten um 0,082). Für das Mittel der Bernoulli-Daten ist die Abdeckung exakt gerechnet, nicht simuliert. Die Quellen stehen im Mathematik-Expander. Die Oberfläche ist mit AppTest geprüft und im Browser angesehen, nicht mit echtem Mausklick auf jedem Gerät.
         """
     )
 
@@ -314,7 +313,7 @@ BCa: $\gamma_1=\Phi\bigl(z_0+\frac{z_0+z_{\alpha/2}}{1-a(z_0+z_{\alpha/2})}\bigr
 
 **Abhängige Daten.** Für ein stationäres Zeitreihenmittel ist $\operatorname{Var}\bar x\approx\frac1n\sum_h\gamma_h$ (Langzeitvarianz), bei AR(1) mit Rauschvarianz 1 $=\frac1n(1-\varphi)^{-2}$. Der iid-Bootstrap trifft nur $\gamma_0/n$. Gleitender Blockbootstrap: $\lceil n/l\rceil$ Blöcke der Länge $l$ aus den $n-l+1$ gleitenden Blöcken, aneinandergesetzt und auf $n$ gekürzt; sinnvoll für $l$ größer als die Korrelationslänge und $l\ll n$.
 
-**Literatur (aus dem Gedächtnis, keine Abstracts gelesen).** Efron 1979, „Bootstrap methods: another look at the jackknife“ (Annals of Statistics); Efron und Tibshirani 1993, „An Introduction to the Bootstrap“; Davison und Hinkley 1997, „Bootstrap Methods and their Application“; Künsch 1989, „The jackknife and the bootstrap for general stationary observations“ (Annals of Statistics); Hall 1992, „The Bootstrap and Edgeworth Expansion“.
+**Literatur.** Efron und Hastie 2016, [„Computer Age Statistical Inference“](https://hastie.su.domains/CASI/), Kapitel 10 und 11: Bootstrap, gleitende Blöcke, Perzentil-, BCa- und Bootstrap-t-Intervall. Bühlmann 1999, [„Bootstraps for Time Series“](https://stat.ethz.ch/Research-Reports/87.pdf), Abschnitt 3.1: Blockbootstrap. Der Bootstrap geht auf Efron (1979) zurück, der Blockbootstrap laut Bühlmann vor allem auf Künsch (1989); beide Arbeiten sind hier nach diesen Quellen zitiert.
         """
     )
 

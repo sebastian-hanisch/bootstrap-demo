@@ -6,7 +6,7 @@ Fünfzehntes Stück der Linie **„Monte-Carlo-Schätzung und Varianzreduktion�
 
 ## Warum dieses Problem
 
-Der Bootstrap ersetzt die unbekannte Verteilung durch die Stichprobe selbst, zieht daraus mit Zurücklegen neue Stichproben und liest die Verteilung der Statistik über diese Ziehungen als Ersatz für die wahre Stichprobenverteilung (Efron 1979, aus dem Gedächtnis). Das klingt nach einem Werkzeug ohne Bedingungen. Gemessen ist es ein Werkzeug mit **fünf bekannten Fallen**: kleines n bei schiefen Daten, Statistiken, die der Bootstrap nicht kann, seltene Ereignisse, zu wenige Ziehungen und abhängige Daten. Die Kernfrage der Demo: **Deckt das 95-%-Intervall in 95 % der Fälle?**
+Der Bootstrap ersetzt die unbekannte Verteilung durch die Stichprobe selbst, zieht daraus mit Zurücklegen neue Stichproben und liest die Verteilung der Statistik über diese Ziehungen als Ersatz für die wahre Stichprobenverteilung (der Bootstrap geht auf Efron 1979 zurück, hier zitiert nach Efron und Hastie 2016). Das klingt nach einem Werkzeug ohne Bedingungen. Gemessen ist es ein Werkzeug mit **fünf bekannten Fallen**: kleines n bei schiefen Daten, Statistiken, die der Bootstrap nicht kann, seltene Ereignisse, zu wenige Ziehungen und abhängige Daten. Die Kernfrage der Demo: **Deckt das 95-%-Intervall in 95 % der Fälle?**
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
@@ -31,7 +31,7 @@ Daten x_1, …, x_n aus einer **log-normalen Verteilung** exp(σ Z) (σ = 0,5 / 
 
 ## Befunde (gemessen, keine Behauptungen)
 
-Alle Zahlen: Strom 39, `tests/test_claims.py` rechnet sie nach (Abdeckungen sind Anteile aus 500 Wiederholungen, also auf etwa ±0,015 genau, bei abhängigen Daten aus 200 auf etwa ±0,03; die Bänder der Tests sind weiter). Mittelwert log-normaler Daten, B = 499, nominell 0,95:
+Alle Zahlen: Strom 39, `tests/test_claims.py` rechnet sie nach (Abdeckungen sind Anteile aus 500 Wiederholungen, bei abhängigen Daten aus 200; ein Standardfehler ist etwa 0,01 bei einer Abdeckung von 0,95 und 0,02 bei 0,70, bei abhängigen Daten bis 0,035; die Bänder der Tests sind weiter). Mittelwert log-normaler Daten, B = 499, nominell 0,95:
 
 | n | t | Perzentil | basic | Bootstrap-t | BCa |
 |---|---|---|---|---|---|
@@ -49,9 +49,9 @@ Alle Zahlen: Strom 39, `tests/test_claims.py` rechnet sie nach (Abdeckungen sind
 | 200 | 0,882 | 0,892 | 0,858 | 0,920 | 0,896 |
 
 - **Weniger Schiefe ist leichter:** σ = 0,5, n = 10: Perzentil 0,880, t 0,922; n = 50: 0,922.
-- **Breiten (σ = 1,0, n = 10):** Perzentil 1,94, Bootstrap-t 4,58 (2,4-fach). **σ = 1,5, n = 10:** Perzentil 5,22, Bootstrap-t 29,26 (5,6-fach; in einer Kontrollrechnung bis 7-fach, weil wenige riesige Intervalle den Mittelwert bestimmen); bei n = 20 etwa das 2,9-Fache (Kontrolle: 3,8).
+- **Breiten (σ = 1,0, n = 10):** Perzentil 1,94, Bootstrap-t 4,58 (2,4-fach). **σ = 1,5, n = 10:** Perzentil 5,22, Bootstrap-t 29,26 (5,6-fach; mit den Strömen 1 bis 10 5,6- bis 9,1-fach, weil wenige riesige Intervalle die mittlere Breite bestimmen); bei n = 20 etwa das 2,9-Fache (Ströme 1 bis 10: 2,9- bis 10-fach).
 - **Fehltreffer rechts** (Perzentil, σ = 1, n = 10): 0,164 gegen links 0,010.
-- **Schiefe Daten, kleines n** (σ = 1,5, n = 10): das Perzentil-Intervall deckt nur etwa 70 % (0,716 in diesem Strom, 0,69 in anderen).
+- **Schiefe Daten, kleines n** (σ = 1,5, n = 10): das Perzentil-Intervall deckt nur etwa 70 % (0,716 mit Strom 39, 0,650 bis 0,702 mit den Strömen 1 bis 10).
 - **Andere Statistiken** (σ = 1, n = 50, B = 499; Perzentil / basic / BCa): Mittelwert 0,882 / 0,856 / 0,910; Median 0,946 / 0,854 / 0,944; 90-%-Quantil 0,884 / 0,748 / 0,926; Standardabweichung 0,586 / 0,614 / 0,670; Maximum einer Gleichverteilung: Perzentil 0,000, basic 0,860, in 63,6 % der Ziehungen dasselbe Maximum. Bei σ = 1,5 und n = 10: Standardabweichung 0,238, Median 0,966.
 - **Standardabweichung und 90-%-Quantil gegen n** (B = 999, Perzentil, n = 10 / 20 / 50 / 100 / 200): Standardabweichung 0,412 / 0,536 / 0,582 / 0,682 / 0,742; 90-%-Quantil 0,688 / 0,860 / 0,880 / 0,928 / 0,932; BCa hilft beim Quantil (n = 50: 0,932 gegen 0,888), kaum bei der Standardabweichung (0,680).
 - **Seltene Ereignisse, exakt** (Perzentil / Wilson / Wald; Anteil Stichproben ohne Ereignis):
@@ -70,10 +70,10 @@ Alle Zahlen: Strom 39, `tests/test_claims.py` rechnet sie nach (Abdeckungen sind
 - **Nur einfache Statistiken** (Mittelwert, Median, 90-%-Quantil, Standardabweichung, Maximum); keine Quotienten, Regressionen oder Differenzen zweier Gruppen. Bootstrap-t gibt es nur für den Mittelwert, mit der Stichprobenstandardabweichung der Ziehung als Standardfehler.
 - **Kein parametrischer Bootstrap, kein Bayes-Bootstrap, kein Doppel-Bootstrap, keine Kalibrierung** der Intervalle.
 - **Eine schiefe Familie** (log-normal) und **ein abhängiger Prozess** (AR(1)); gleitender Blockbootstrap, kein stationärer Bootstrap, keine automatische Blocklänge.
-- **Die Abdeckungen sind Anteile aus 500 (abhängige Daten: 200) Wiederholungen** und auf ±0,015 (±0,03) genau; ein anderer Strom verschiebt einzelne Zellen um bis zu 0,03 (in der Vormessung: Mittelwert bei n = 50, σ = 1 mit 0,906 gegen 0,883 bei anderem Strom).
+- **Die Abdeckungen sind Anteile aus 500 (abhängige Daten: 200) Wiederholungen;** ein anderer Strom verschiebt einzelne Zellen deutlich. Gemessen für den Mittelwert (σ = 1,0 und 1,5, B = 499, Ströme 1 bis 10 gegen Strom 39, 500 Zellvergleiche): Abweichung im Median 0,016, in 95 % höchstens 0,044, am größten 0,082 (BCa, σ = 1,5, n = 10: 0,772 gegen 0,690).
 - **Die Fehltreffer rechts und links stammen aus denselben Läufen** wie die Abdeckung.
 - **Der Bootstrap für Bernoulli-Daten ist exakt gerechnet,** nicht simuliert (eine Eigenschaft der Zählstatistik); ein Bootstrap mit endlichem B hätte zusätzlich das Rauschen aus Experiment 4.
-- **Quellen nur aus dem Gedächtnis** (Efron 1979; Efron und Tibshirani; Davison und Hinkley; Künsch 1989 für Blöcke); es wurde keine Quelle im Wortlaut gelesen. Die BCa-Formeln stehen im 📐-Expander so, wie sie hier implementiert und gegen `scipy.stats.bootstrap` geprüft sind.
+- **Quellen:** Efron und Hastie (2016), *Computer Age Statistical Inference*, Kapitel 10 und 11 ([frei bei den Autoren](https://hastie.su.domains/CASI/)): Bootstrap, gleitende Blöcke, Perzentil-, BCa- und Bootstrap-t-Intervall. Bühlmann (1999), [*Bootstraps for Time Series*](https://stat.ethz.ch/Research-Reports/87.pdf), Abschnitt 3.1: Blockbootstrap. Efron (1979) und Künsch (1989) sind nach diesen beiden zitiert. Die BCa-Formeln stehen im 📐-Expander so, wie sie hier implementiert und gegen `scipy.stats.bootstrap` geprüft sind.
 
 ## Verifikation
 
